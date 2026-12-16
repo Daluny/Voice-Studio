@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F7F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1916" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Studio giọng đọc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Lao:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F7F4EF,#1C1916);--card:light-dark(#FFFDF9,#25211E);--soft:light-dark(#EFE9E1,#2C2722);
+--ink:light-dark(#1A1714,#F2ECE3);--ink2:light-dark(#3d3832,#d8d0c4);--mut:light-dark(#6F685F,#A99F92);
+--line:light-dark(#E6DFD5,#3A342E);--brz:light-dark(#8A6A3F,#C9A46E);--wine:light-dark(#8E2A3B,#D9707F);
+--ok:light-dark(#1F7A55,#5CC79A);--bad:light-dark(#B42318,#F0857A);--btn:light-dark(#1A1714,#F2ECE3);--btnt:light-dark(#F7F4EF,#1A1714);
+--serif:'Playfair Display','Noto Sans Lao',Georgia,serif;--sans:'Noto Sans','Noto Sans Lao','Noto Sans Thai',system-ui,sans-serif;
+--r:16px;--shd:0 1px 2px rgba(26,23,20,.05),0 8px 24px rgba(26,23,20,.06)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;
+ padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+::selection{background:#E6D9C4;color:#1A1714}
+header{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line);
+ padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;display:flex;align-items:center;gap:12px}
+.lg{width:40px;height:40px;border-radius:12px;background:var(--btn);color:var(--btnt);display:grid;place-items:center;flex:none}
+.lg svg{width:22px;height:22px}
+header h1{font:700 21px/1.1 var(--serif);margin:0;flex:1}
+header h1 small{display:block;font:500 12px/1.3 var(--sans);color:var(--mut);margin-top:2px}
+.quota{font-size:13px;text-align:right;color:var(--mut);line-height:1.25}
+.quota b{display:block;color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
+main{max-width:860px;margin:auto;padding:14px 14px 30px}
+section.v{display:none}section.v.on{display:block}
+h2{font:700 26px/1.1 var(--serif);margin:6px 2px 12px}
+h3{font:600 17px/1.3 var(--sans);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shd);padding:16px;margin:0 0 14px}
+label{display:block;font-size:14px;font-weight:600;color:var(--ink2);margin:10px 0 6px}
+input[type=text],input[type=password],input[type=search],input[type=number],select,textarea{
+ width:100%;font:16px/1.4 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px;outline:none}
+textarea{min-height:150px;resize:vertical;line-height:1.6}
+input:focus,select:focus,textarea:focus{border-color:var(--brz)}
+:where(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--brz);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 160px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:520px){.g2{grid-template-columns:minmax(0,1fr)}}
+button{font:600 16px/1.2 var(--sans);cursor:pointer;border-radius:12px;min-height:46px;padding:10px 16px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button.p{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+button.w{background:var(--wine);color:#fff;border-color:var(--wine)}
+button.s{min-height:38px;padding:6px 12px;font-size:14px;border-radius:10px}
+button.ic{min-height:40px;min-width:40px;padding:0;display:inline-grid;place-items:center}
+button:disabled{opacity:.45;cursor:default}
+button.big{width:100%;min-height:54px;font-size:17px}
+.hint{font-size:13.5px;color:var(--mut);margin:6px 0 0}
+.note{font-size:14px;background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0 0;color:var(--ink2)}
+.note.bad{background:color-mix(in srgb,var(--bad) 12%,var(--card));color:var(--bad)}
+.cnt{font-size:13px;color:var(--mut);text-align:right;margin-top:4px;font-variant-numeric:tabular-nums}
+.tags{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.tags::-webkit-scrollbar{display:none}
+.tags button{flex:none;min-height:34px;font-size:13.5px;padding:4px 10px;border-radius:20px;background:var(--soft);border-color:transparent;font-weight:500}
+details{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}
+summary{cursor:pointer;font-weight:600;padding:10px 0;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"＋";color:var(--mut)}details[open] summary::after{content:"－"}
+.sl{margin:8px 0 12px}
+.sl .t{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--ink2)}
+.sl .t span{color:var(--mut);font-weight:500;font-variant-numeric:tabular-nums}
+.sl small{display:flex;justify-content:space-between;color:var(--mut);font-size:12px}
+input[type=range]{width:100%;accent-color:var(--brz);height:30px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px;margin:10px 0}
+.chk input{width:22px;height:22px;accent-color:var(--brz);flex:none;margin-top:1px}
+.player{margin-top:14px;display:none}.player.on{display:block}
+audio{width:100%;height:44px;margin:6px 0}
+.list{display:flex;flex-direction:column;gap:8px}
+.it{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.it .tx{flex:1;min-width:0}
+.it .tx b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .tx small{display:block;color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .acts{display:flex;gap:6px;flex:none}
+.bd{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:20px;background:var(--soft);color:var(--ink2);margin-left:6px;vertical-align:1px}
+.bd.lo{background:color-mix(in srgb,var(--brz) 20%,var(--card));color:var(--brz)}
+.bd.me{background:color-mix(in srgb,var(--wine) 15%,var(--card));color:var(--wine)}
+.ln{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 10px}
+.ln .n{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.ln.ok .n{background:var(--ok);color:#fff}.ln.err .n{background:var(--bad);color:#fff}.ln.busy .n{background:var(--brz);color:#fff}
+.ln .tx{font-size:15px;white-space:pre-wrap;word-break:break-word}
+.ln .ft{grid-column:2;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ln .ft small{color:var(--mut);font-size:12.5px;margin-right:auto}
+.ln .ft .e{color:var(--bad)}
+.prog{height:8px;border-radius:8px;background:var(--soft);overflow:hidden;margin:10px 0}
+.prog i{display:block;height:100%;width:0;background:var(--brz);transition:width .3s}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:7;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;border-radius:0;background:none;min-height:62px;font-size:12.5px;font-weight:500;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;padding:6px 2px}
+nav button svg{width:24px;height:24px}
+nav button.on{color:var(--ink);font-weight:700}
+nav button.on::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--wine)}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);opacity:0;
+ background:var(--btn);color:var(--btnt);padding:11px 16px;border-radius:12px;font-size:15px;max-width:92vw;z-index:20;transition:.25s;pointer-events:none;box-shadow:var(--shd)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.bad{background:var(--bad);color:#fff}
+.dlg{position:fixed;inset:0;background:rgba(20,17,14,.45);z-index:30;display:none;align-items:flex-end;justify-content:center;padding:12px}
+.dlg.on{display:flex}
+.dlg .bx{background:var(--card);border-radius:20px;padding:18px;width:min(520px,100%);margin-bottom:env(safe-area-inset-bottom,0px)}
+.dlg .bx p{margin:0 0 14px}
+.empty{color:var(--mut);text-align:center;padding:26px 10px;font-size:15px}
+.rec{display:flex;align-items:center;gap:12px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--bad);animation:bl 1s infinite;display:none}
+.recording .dot{display:block}
+@keyframes bl{50%{opacity:.25}}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.kpi div{background:var(--soft);border-radius:12px;padding:10px}
+.kpi b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.kpi small{color:var(--mut);font-size:12.5px}
+.bar{height:10px;border-radius:10px;background:var(--soft);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--wine)}
+.hero{display:flex;gap:14px;align-items:center;margin:4px 2px 14px}
+.hero svg{flex:none;width:86px;height:54px}
+.hero p{margin:0;color:var(--mut);font-size:14.5px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="lg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></div>
+ <h1>Studio giọng đọc<small>ElevenLabs · màu Daluny Clothes</small></h1>
+ <div class="quota" id="quota"><b>—</b>ký tự còn lại</div>
+</header>
+
+<main>
+<!-- ===== Đọc ===== -->
+<section class="v on" id="v-tts">
+ <div class="hero">
+  <svg viewBox="0 0 86 54" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="5"><path d="M6 22v10" style="stroke:var(--line)"/><path d="M16 14v26" style="stroke:var(--brz)"/><path d="M26 6v42" style="stroke:var(--ink)"/><path d="M36 16v22" style="stroke:var(--brz)"/><path d="M46 10v34" style="stroke:var(--wine)"/><path d="M56 19v16" style="stroke:var(--ink)"/><path d="M66 13v28" style="stroke:var(--brz)"/><path d="M76 22v10" style="stroke:var(--line)"/></g></svg>
+  <p>Gõ câu tiếng Lào, chọn giọng, bấm Tạo giọng. File MP3 được lưu lại trong mục Lịch sử.</p>
+ </div>
+ <div class="card">
+  <div class="g2">
+   <div><label for="voice">Giọng</label><select id="voice"></select></div>
+   <div><label for="model">Mô hình</label><select id="model"></select></div>
+  </div>
+  <div class="g2">
+   <div><label for="lang">Ngôn ngữ của câu</label><select id="lang"></select></div>
+   <div><label for="preset">Bộ cài đặt đã lưu</label><select id="preset"><option value="">— Chọn —</option></select></div>
+  </div>
+  <p class="hint" id="modelHint"></p>
+  <label for="text">Nội dung cần đọc</label>
+  <div class="tags" id="tags"></div>
+  <textarea id="text" placeholder="ສະບາຍດີ, ຍິນດີຕ້ອນຮັບສູ່ Daluny Clothes"></textarea>
+  <div class="cnt" id="cnt">0 ký tự</div>
+  <details id="setBox">
+   <summary>Chỉnh giọng</summary>
+   <div id="sliders"></div>
+   <label class="chk"><input type="checkbox" id="boost" checked> Tăng độ giống giọng gốc (speaker boost)</label>
+   <div class="row"><button class="s" id="resetSet">Về mặc định</button><button class="s" id="savePreset">Lưu thành bộ cài đặt</button><button class="s" id="delPreset">Xóa bộ đang chọn</button></div>
+  </details>
+  <div style="margin-top:14px"><button class="p big" id="go">Tạo giọng</button></div>
+  <div class="player" id="player">
+   <audio id="aud" controls playsinline></audio>
+   <div class="row"><button id="dl">Tải MP3</button><button id="share">Chia sẻ / Lưu vào Tệp</button></div>
+  </div>
+  <div id="ttsMsg"></div>
+ </div>
+</section>
+
+<!-- ===== Kịch bản ===== -->
+<section class="v" id="v-script">
+ <h2>Kịch bản nhiều câu</h2>
+ <div class="card">
+  <p class="hint" style="margin-top:0">Dán cả kịch bản. Mỗi dòng thành một file MP3 riêng, đánh số 01, 02, 03… để ghép vào từng cảnh. Dùng giọng, mô hình và cài đặt đang chọn ở mục Đọc.</p>
+  <label for="scText">Kịch bản</label>
+  <textarea id="scText" style="min-height:200px" placeholder="ສະບາຍດີທຸກຄົນ&#10;ມື້ນີ້ Daluny Clothes ມີເສື້ອໃໝ່&#10;..."></textarea>
+  <div class="g2">
+   <div><label for="scSplit">Cách tách câu</label><select id="scSplit"><option value="line">Mỗi dòng là một câu</option><option value="blank">Tách theo dòng trống (đoạn)</option></select></div>
+   <div><label for="scGap">Khoảng lặng giữa câu khi ghép (giây)</label><input type="number" id="scGap" min="0" max="5" step="0.1" value="0.4" inputmode="decimal"></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="scCont" checked> Đọc liền mạch (gửi kèm câu trước và câu sau để giọng nối tự nhiên)</label>
+  <div class="row" style="margin-top:6px"><button id="scPrep">Chia câu</button><button class="p" id="scRun">Tạo tất cả</button></div>
+  <div class="cnt" id="scInfo"></div>
+  <div class="prog"><i id="scBar"></i></div>
+  <div class="list" id="scList"></div>
+  <div class="row" style="margin-top:12px" id="scOut" hidden>
+   <button id="scZip">Tải tất cả (ZIP)</button>
+   <button id="scMerge">Ghép 1 file + phụ đề SRT</button>
+   <button class="s" id="scStop" hidden>Dừng</button>
+  </div>
+  <div class="player" id="mPlayer">
+   <audio id="mAud" controls playsinline></audio>
+   <div class="row"><button id="mDl">Tải file ghép (WAV)</button><button id="mSrt">Tải phụ đề SRT</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== Giọng ===== -->
+<section class="v" id="v-voices">
+ <h2>Giọng</h2>
+ <div class="card">
+  <h3>Giọng của bạn</h3>
+  <div class="row"><input type="search" id="vSearch" placeholder="Tìm giọng"><button class="s" id="vReload" style="flex:0 0 auto">Tải lại</button></div>
+  <div class="list" id="vList" style="margin-top:10px"></div>
+ </div>
+ <div class="card">
+  <h3>Nhân bản giọng (Instant Voice Clone)</h3>
+  <p class="hint" style="margin-top:0">Ghi âm hoặc chọn 1 đến vài file, tổng khoảng 1–2 phút, nói rõ ràng, phòng yên tĩnh, không nhạc nền. Gói Starter trở lên mới dùng được.</p>
+  <label for="cName">Tên giọng</label><input type="text" id="cName" placeholder="Ví dụ: Giọng Vanbux">
+  <label for="cDesc">Mô tả (không bắt buộc)</label><input type="text" id="cDesc" placeholder="Giọng nam, tiếng Lào, ấm">
+  <label>Mẫu giọng</label>
+  <div class="row">
+   <button id="recBtn" class="rec"><span class="dot"></span><span id="recTx">Ghi âm</span></button>
+   <label style="margin:0;flex:1 1 160px"><input type="file" id="cFiles" accept="audio/*,video/*" multiple hidden><span class="s" style="display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:16px;cursor:pointer">Chọn file âm thanh</span></label>
+  </div>
+  <div class="list" id="cList" style="margin-top:10px"></div>
+  <div class="cnt" id="cDur"></div>
+  <label class="chk"><input type="checkbox" id="cNoise"> Lọc tiếng ồn nền (chỉ bật khi mẫu có tạp âm)</label>
+  <label class="chk"><input type="checkbox" id="cOk"> Đây là giọng của tôi, hoặc tôi đã được chủ giọng đồng ý cho nhân bản</label>
+  <button class="w big" id="cGo">Tạo giọng nhân bản</button>
+  <div id="cMsg"></div>
+ </div>
+ <div class="card">
+  <h3>Thư viện giọng cộng đồng</h3>
+  <p class="hint" style="margin-top:0">Tìm giọng người khác chia sẻ trên ElevenLabs. Bấm Thêm để đưa vào danh sách giọng của bạn.</p>
+  <div class="g2">
+   <div><label for="lLang">Ngôn ngữ</label><select id="lLang"><option value="lo">Lào</option><option value="th">Thái</option><option value="vi">Việt</option><option value="en">Anh</option><option value="">Tất cả</option></select></div>
+   <div><label for="lGen">Giới tính</label><select id="lGen"><option value="">Tất cả</option><option value="female">Nữ</option><option value="male">Nam</option></select></div>
+  </div>
+  <div class="row" style="margin-top:10px"><input type="search" id="lQ" placeholder="Từ khóa (không bắt buộc)"><button class="p s" id="lGo" style="flex:0 0 auto">Tìm</button></div>
+  <div class="list" id="lList" style="margin-top:10px"></div>
+  <div style="margin-top:10px"><button class="s" id="lMore" hidden>Xem thêm</button></div>
+ </div>
+</section>
+
+<!-- ===== Lịch sử ===== -->
+<section class="v" id="v-hist">
+ <h2>Lịch sử</h2>
+ <div class="card">
+  <p class="hint" style="margin-top:0">Lưu ngay trong trình duyệt này, không tốn thêm ký tự khi nghe lại hay tải lại.</p>
+  <div class="row"><input type="search" id="hSearch" placeholder="Tìm theo nội dung"><button class="s" id="hClear" style="flex:0 0 auto">Xóa hết</button></div>
+  <div class="cnt" id="hInfo"></div>
+  <div class="list" id="hList" style="margin-top:8px"></div>
+ </div>
+</section>
+
+<!-- ===== Cài đặt ===== -->
+<section class="v" id="v-set">
+ <h2>Cài đặt</h2>
+ <div class="card">
+  <h3>Khóa API ElevenLabs</h3>
+  <p class="hint" style="margin-top:0">Lấy ở elevenlabs.io → Developers → API Keys. Khóa chỉ lưu trong trình duyệt của máy này, không gửi đi đâu ngoài ElevenLabs.</p>
+  <label for="key">API key</label>
+  <div class="row"><input type="password" id="key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk_..."><button class="s" id="keyShow" style="flex:0 0 auto">Hiện</button></div>
+  <div class="row" style="margin-top:10px"><button class="p" id="keySave">Lưu và kiểm tra</button><button id="keyDel">Xóa khóa</button></div>
+  <div id="keyMsg"></div>
+ </div>
+ <div class="card">
+  <h3>Gói và số ký tự</h3>
+  <div id="sub"><p class="hint">Nhập khóa để xem.</p></div>
+ </div>
+ <div class="card">
+  <h3>Chất lượng file</h3>
+  <label for="fmt">Định dạng tải về</label>
+  <select id="fmt">
+   <option value="mp3_44100_128">MP3 44.1kHz 128kbps (khuyên dùng)</option>
+   <option value="mp3_44100_192">MP3 44.1kHz 192kbps (gói Creator trở lên)</option>
+   <option value="mp3_44100_64">MP3 64kbps (nhẹ)</option>
+  </select>
+  <label for="theme">Giao diện</label>
+  <select id="theme"><option value="">Theo máy</option><option value="light">Sáng</option><option value="dark">Tối</option></select>
+ </div>
+</section>
+</main>
+
+<nav id="nav">
+ <button data-v="tts" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Đọc</button>
+ <button data-v="script"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Kịch bản</button>
+ <button data-v="voices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 7c1.5 1.2 1.5 3.8 0 5M20 5c3 2.8 3 7.2 0 10"/></svg>Giọng</button>
+ <button data-v="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Lịch sử</button>
+ <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></svg>Khóa API</button>
+</nav>
+
+<div id="toast"></div>
+<div class="dlg" id="dlg"><div class="bx"><p id="dlgTx"></p><div class="row"><button id="dlgNo">Thôi</button><button class="w" id="dlgYes">Đồng ý</button></div></div></div>
+<div class="dlg" id="dlgIn"><div class="bx"><p id="dlgInTx"></p><input type="text" id="dlgInV"><div class="row" style="margin-top:12px"><button id="dlgInNo">Thôi</button><button class="p" id="dlgInYes">Lưu</button></div></div></div>
+
+<script>
+{
+const API='https://api.elevenlabs.io';
+const $=s=>document.querySelector(s);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem('dv.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('dv.'+k,JSON.stringify(v))}catch(e){}}};
+const fmtN=n=>Number(n||0).toLocaleString('vi-VN');
+const fmtT=s=>{s=Math.max(0,s||0);const m=Math.floor(s/60);return m+':'+String(Math.floor(s%60)).padStart(2,'0')};
+const pad=(n,w=2)=>String(n).padStart(w,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())};
+const ICON={
+ play:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',
+ stop:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>',
+ dl:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+ del:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+ re:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.7L20 8"/><path d="M20 3v5h-5"/></svg>',
+ use:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>'
+};
+
+/* ---------- theme ---------- */
+const applyTheme=()=>{const t=LS.get('theme','');if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme};
+applyTheme();
+
+/* ---------- toast / dialogs ---------- */
+let tT;
+const toast=(m,bad)=>{const t=$('#toast');t.textContent=m;t.className='on'+(bad?' bad':'');clearTimeout(tT);tT=setTimeout(()=>t.className=bad?'bad':'',bad?5000:2600)};
+const ask=m=>new Promise(r=>{$('#dlgTx').textContent=m;$('#dlg').classList.add('on');
+ const done=v=>{$('#dlg').classList.remove('on');$('#dlgYes').onclick=$('#dlgNo').onclick=null;r(v)};
+ $('#dlgYes').onclick=()=>done(true);$('#dlgNo').onclick=()=>done(false)});
+const askText=(m,def='')=>new Promise(r=>{$('#dlgInTx').textContent=m;$('#dlgInV').value=def;$('#dlgIn').classList.add('on');setTimeout(()=>$('#dlgInV').focus(),50);
+ const done=v=>{$('#dlgIn').classList.remove('on');$('#dlgInYes').onclick=$('#dlgInNo').onclick=null;r(v)};
+ $('#dlgInYes').onclick=()=>done($('#dlgInV').value.trim());$('#dlgInNo').onclick=()=>done(null)});
+const msg=(el,m,bad)=>{$(el).innerHTML=m?'<div class="note'+(bad?' bad':'')+'">'+m+'</div>':''};
+
+/* ---------- API ---------- */
+const getKey=()=>LS.get('key','');
+class ApiErr extends Error{}
+function errText(status,body){
+ let d=body&&body.detail;let code='',m='';
+ if(d&&typeof d==='object'&&!Array.isArray(d)){code=d.status||d.code||'';m=d.message||''}
+ else if(Array.isArray(d))m=d.map(x=>x.msg).join('; ');
+ else if(typeof d==='string')m=d;
+ if(code==='quota_exceeded'||/quota/i.test(code+m))return 'Đã hết ký tự của gói tháng này. Chờ đến ngày làm mới hoặc nâng gói trên ElevenLabs.';
+ if(code==='missing_permissions'||/permission/i.test(code))return 'Khóa API này chưa được cấp quyền cho việc này. Khi tạo khóa trên ElevenLabs, hãy bật quyền Text to Speech, Voices và User.';
+ if(status===401||code==='invalid_api_key')return 'Khóa API sai hoặc đã bị xóa. Vào mục Khóa API để nhập lại.';
+ if(code==='voice_limit_reached'||/voice.*limit/i.test(code+m))return 'Đã đủ số giọng tối đa của gói. Xóa bớt một giọng nhân bản hoặc giọng đã thêm rồi thử lại.';
+ if(/can_not_use_instant_voice_cloning|subscription/i.test(code+m))return 'Gói hiện tại chưa dùng được tính năng này. '+esc(m);
+ if(status===429)return 'ElevenLabs đang bận hoặc bạn gửi quá nhiều yêu cầu cùng lúc. Chờ vài giây rồi thử lại.';
+ if(status===422)return 'Dữ liệu gửi đi chưa hợp lệ: '+esc(m||'');
+ if(status>=500)return 'Máy chủ ElevenLabs đang lỗi ('+status+'). Thử lại sau ít phút.';
+ return 'Lỗi '+status+(m?': '+esc(m):'');
+}
+async function api(path,opt={}){
+ const key=getKey();
+ if(!key)throw new ApiErr('Chưa có khóa API. Vào mục Khóa API (góc phải dưới) để nhập.');
+ const h=Object.assign({'xi-api-key':key},opt.json?{'Content-Type':'application/json'}:{},opt.headers||{});
+ let r;
+ try{r=await fetch(API+path,{method:opt.method||'GET',headers:h,body:opt.json?JSON.stringify(opt.json):opt.body,signal:opt.signal})}
+ catch(e){if(e.name==='AbortError')throw e;throw new ApiErr('Không kết nối được ElevenLabs. Kiểm tra mạng. Nếu bạn đang mở web bên trong claude.ai thì trang ở đó bị chặn gọi ra ngoài, hãy mở bản đã đăng lên GitHub Pages.')}
+ if(!r.ok){let b=null;try{b=await r.json()}catch(e){}throw new ApiErr(errText(r.status,b))}
+ if(opt.raw)return r;
+ const ct=r.headers.get('content-type')||'';
+ return ct.includes('json')?r.json():r.text();
+}
+
+/* ---------- state ---------- */
+const S={voices:[],models:[],sub:null,blob:null,blobName:''};
+const LANGS=[['lo','Lào'],['vi','Việt'],['th','Thái'],['en','Anh'],['','Tự nhận']];
+$('#lang').innerHTML=LANGS.map(([v,n])=>`<option value="${v}">${n}</option>`).join('');
+$('#lang').value=LS.get('lang','lo');
+$('#fmt').value=LS.get('fmt','mp3_44100_128');
+$('#theme').value=LS.get('theme','');
+const TAGS=['[excited]','[whispers]','[laughs]','[sighs]','[curious]','[cheerfully]','[softly]','…'];
+$('#tags').innerHTML=TAGS.map(t=>`<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+
+/* ---------- settings sliders ---------- */
+const SL=[
+ {k:'stability',n:'Độ ổn định',d:.5,min:0,max:1,step:.05,lo:'Biểu cảm hơn',hi:'Đều giọng hơn'},
+ {k:'similarity_boost',n:'Giống giọng gốc',d:.75,min:0,max:1,step:.05,lo:'Tự do',hi:'Sát giọng gốc'},
+ {k:'style',n:'Phong cách',d:0,min:0,max:1,step:.05,lo:'Tắt',hi:'Đậm',cap:'style'},
+ {k:'speed',n:'Tốc độ',d:1,min:.7,max:1.2,step:.05,lo:'Chậm',hi:'Nhanh',cap:'speed'}
+];
+let SET=Object.assign(Object.fromEntries(SL.map(s=>[s.k,s.d])),{use_speaker_boost:true},LS.get('set',{}));
+function curModel(){return S.models.find(m=>m.model_id===$('#model').value)||null}
+function isV4(id){return /^eleven_v4/.test(id||'')}
+function capOk(cap,m){
+ if(!m)return true;
+ if(cap==='style')return m.can_use_style!==false&&!isV4(m.model_id);
+ if(cap==='speed')return !isV4(m.model_id);
+ return true;
+}
+function renderSliders(){
+ const m=curModel();
+ $('#sliders').innerHTML=SL.filter(s=>!s.cap||capOk(s.cap,m)).map(s=>`<div class="sl"><div class="t">${s.n}<span id="sv-${s.k}">${Number(SET[s.k]).toFixed(2)}</span></div>
+  <input type="range" id="s-${s.k}" min="${s.min}" max="${s.max}" step="${s.step}" value="${SET[s.k]}" aria-label="${s.n}"><small><span>${s.lo}</span><span>${s.hi}</span></small></div>`).join('')
+  +(m&&isV4(m.model_id)?'<p class="hint">Eleven v4 không có thanh Tốc độ và Phong cách. Muốn đọc chậm hơn, thêm dấu … hoặc tách câu ngắn.</p>':'');
+ SL.forEach(s=>{const el=$('#s-'+s.k);if(el)el.oninput=()=>{SET[s.k]=+el.value;$('#sv-'+s.k).textContent=(+el.value).toFixed(2);LS.set('set',SET)}});
+ $('#boost').checked=SET.use_speaker_boost!==false;
+ $('#boost').parentElement.style.display=(m&&m.can_use_speaker_boost===false)?'none':'';
+}
+$('#boost').onchange=()=>{SET.use_speaker_boost=$('#boost').checked;LS.set('set',SET)};
+$('#resetSet').onclick=()=>{SET=Object.assign(Object.fromEntries(SL.map(s=>[s.k,s.d])),{use_speaker_boost:true});LS.set('set',SET);renderSliders();toast('Đã về mặc định')};
+function voiceSettings(){
+ const m=curModel();const o={stability:SET.stability,similarity_boost:SET.similarity_boost};
+ if(capOk('style',m))o.style=SET.style;
+ if(capOk('speed',m))o.speed=SET.speed;
+ if(!m||m.can_use_speaker_boost!==false)o.use_speaker_boost=SET.use_speaker_boost!==false;
+ return o;
+}
+
+/* ---------- presets ---------- */
+function renderPresets(){
+ const p=LS.get('presets',[]);
+ $('#preset').innerHTML='<option value="">— Chọn —</option>'+p.map((x,i)=>`<option value="${i}">${esc(x.name)}</option>`).join('');
+}
+$('#savePreset').onclick=async()=>{
+ const v=S.voices.find(x=>x.voice_id===$('#voice').value);
+ const name=await askText('Đặt tên cho bộ cài đặt này',(v?v.name+' · ':'')+($('#lang').selectedOptions[0]?.text||''));
+ if(!name)return;
+ const p=LS.get('presets',[]);p.push({name,voice:$('#voice').value,model:$('#model').value,lang:$('#lang').value,set:Object.assign({},SET)});
+ LS.set('presets',p);renderPresets();$('#preset').value=String(p.length-1);toast('Đã lưu bộ cài đặt');
+};
+$('#delPreset').onclick=async()=>{
+ const i=$('#preset').value;if(i==='')return toast('Chưa chọn bộ nào');
+ const p=LS.get('presets',[]);if(!(await ask('Xóa bộ cài đặt "'+p[i].name+'"?')))return;
+ p.splice(+i,1);LS.set('presets',p);renderPresets();toast('Đã xóa');
+};
+$('#preset').onchange=()=>{
+ const i=$('#preset').value;if(i==='')return;const x=LS.get('presets',[])[i];if(!x)return;
+ if(x.voice&&[...$('#voice').options].some(o=>o.value===x.voice))$('#voice').value=x.voice;
+ if(x.model&&[...$('#model').options].some(o=>o.value===x.model))$('#model').value=x.model;
+ $('#lang').value=x.lang??'lo';SET=Object.assign({},SET,x.set);LS.set('set',SET);
+ saveSel();renderSliders();updHint();toast('Đã dùng bộ "'+x.name+'"');
+};
+
+/* ---------- models ---------- */
+function supportsLang(m,code){return !code||!m||!Array.isArray(m.languages)||m.languages.some(l=>(l.language_id||'').toLowerCase()===code)}
+async function loadModels(){
+ let ms=[];
+ try{ms=(await api('/v1/models')).filter(m=>m.can_do_text_to_speech!==false&&!/sts|speech_to_speech/.test(m.model_id))}
+ catch(e){ms=[{model_id:'eleven_v4',name:'Eleven v4',languages:[{language_id:'lo',name:'Lao'}]},{model_id:'eleven_v3',name:'Eleven v3'},{model_id:'eleven_multilingual_v2',name:'Eleven Multilingual v2'}];if(!(e instanceof ApiErr))throw e}
+ const rank=id=>isV4(id)&&!/turbo|flash/.test(id)?0:isV4(id)?1:/v3/.test(id)?2:3;
+ ms.sort((a,b)=>(supportsLang(b,'lo')-supportsLang(a,'lo'))||rank(a.model_id)-rank(b.model_id));
+ S.models=ms;
+ $('#model').innerHTML=ms.map(m=>`<option value="${esc(m.model_id)}">${esc(m.name||m.model_id)}${m.languages&&supportsLang(m,'lo')?' · đọc được Lào':''}</option>`).join('');
+ const saved=LS.get('model','');
+ if(saved&&ms.some(m=>m.model_id===saved))$('#model').value=saved;
+ renderSliders();updHint();
+}
+function updHint(){
+ const m=curModel(),l=$('#lang').value;let h='';
+ if(m){
+  const max=maxChars(m);
+  if(l==='lo'&&m.languages&&!supportsLang(m,'lo'))h='Mô hình này không đọc được tiếng Lào. Chọn Eleven v4 để đọc tiếng Lào.';
+  else if(l==='lo')h='ElevenLabs chưa có giọng gốc người Lào; Eleven v4 đọc được chữ Lào với mọi giọng.';
+  h+=(h?' ':'')+'Tối đa '+fmtN(max)+' ký tự mỗi lần.';
+  $('#tags').style.display=/v3|v4/.test(m.model_id)?'':'none';
+ }
+ $('#modelHint').textContent=h;updCnt();
+}
+function maxChars(m){return (m&&(m.maximum_text_length_per_request||m.max_characters_request_subscribed_user))||(m&&isV4(m.model_id)?100000:5000)}
+$('#model').onchange=()=>{saveSel();renderSliders();updHint()};
+$('#lang').onchange=()=>{saveSel();updHint()};
+$('#voice').onchange=saveSel;
+function saveSel(){LS.set('model',$('#model').value);LS.set('lang',$('#lang').value);LS.set('voice',$('#voice').value)}
+
+/* ---------- voices ---------- */
+const CAT={cloned:'Nhân bản',professional:'Chuyên nghiệp',generated:'Tạo bằng AI',premade:'Có sẵn'};
+async function loadVoices(){
+ let vs=[];
+ try{
+  let tok='',guard=0;
+  do{const q='/v2/voices?page_size=100&include_total_count=false'+(tok?'&next_page_token='+encodeURIComponent(tok):'');
+   const r=await api(q);vs=vs.concat(r.voices||[]);tok=r.has_more?r.next_page_token:'';}while(tok&&++guard<10);
+ }catch(e){if(!(e instanceof ApiErr))throw e;
+  try{vs=(await api('/v1/voices')).voices||[]}catch(e2){throw e}}
+ const own=v=>['cloned','professional','generated'].includes(v.category)?0:1;
+ vs.sort((a,b)=>own(a)-own(b)||String(a.name).localeCompare(String(b.name)));
+ S.voices=vs;
+ const grp=(t,arr)=>arr.length?`<optgroup label="${t}">${arr.map(v=>`<option value="${esc(v.voice_id)}">${esc(v.name)}</option>`).join('')}</optgroup>`:'';
+ $('#voice').innerHTML=grp('Giọng của bạn',vs.filter(v=>own(v)===0))+grp('Giọng có sẵn / đã thêm',vs.filter(v=>own(v)===1));
+ const sv=LS.get('voice','');if(sv&&vs.some(v=>v.voice_id===sv))$('#voice').value=sv;
+ renderVoiceList();
+}
+let curA=null;
+function playUrl(u,btn){
+ if(curA){curA.pause();if(curA._b)curA._b.innerHTML=ICON.play;if(curA._b===btn){curA=null;return}}
+ if(!u)return toast('Giọng này không có bản nghe thử');
+ const a=new Audio(u);a._b=btn;curA=a;if(btn)btn.innerHTML=ICON.stop;
+ a.onended=()=>{if(btn)btn.innerHTML=ICON.play;if(curA===a)curA=null};
+ a.play().catch(()=>{toast('Không phát được bản nghe thử',1);if(btn)btn.innerHTML=ICON.play});
+}
+function renderVoiceList(){
+ const q=$('#vSearch').value.trim().toLowerCase();
+ const vs=S.voices.filter(v=>!q||(v.name+' '+(v.description||'')+' '+JSON.stringify(v.labels||{})).toLowerCase().includes(q));
+ $('#vList').innerHTML=vs.length?vs.map(v=>{
+  const lb=v.labels||{};const info=[lb.gender,lb.accent,lb.age,lb.language].filter(Boolean).join(' · ')||v.description||'';
+  const mine=['cloned','professional','generated'].includes(v.category);
+  return `<div class="it"><button class="ic s" data-pv="${esc(v.voice_id)}" aria-label="Nghe thử">${ICON.play}</button>
+  <div class="tx"><b>${esc(v.name)}<span class="bd${mine?' me':''}">${esc(CAT[v.category]||v.category||'')}</span></b><small>${esc(info)}</small></div>
+  <div class="acts"><button class="ic s" data-use="${esc(v.voice_id)}" aria-label="Dùng giọng này">${ICON.use}</button>${v.category!=='premade'?`<button class="ic s" data-del="${esc(v.voice_id)}" aria-label="Xóa giọng">${ICON.del}</button>`:''}</div></div>`}).join('')
+  :'<div class="empty">'+(getKey()?'Không có giọng nào.':'Nhập khóa API để thấy danh sách giọng.')+'</div>';
+}
+$('#vSearch').oninput=renderVoiceList;
+$('#vReload').onclick=()=>loadVoices().then(()=>toast('Đã tải lại')).catch(e=>toast(e.message,1));
+$('#vList').onclick=async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.pv){const v=S.voices.find(x=>x.voice_id===b.dataset.pv);playUrl(v&&v.preview_url,b)}
+ if(b.dataset.use){$('#voice').value=b.dataset.use;saveSel();go('tts');toast('Đã chọn giọng')}
+ if(b.dataset.del){const v=S.voices.find(x=>x.voice_id===b.dataset.del);
+  if(!(await ask('Xóa giọng "'+(v?v.name:'')+'" khỏi tài khoản ElevenLabs? Không lấy lại được.')))return;
+  try{await api('/v1/voices/'+encodeURIComponent(b.dataset.del),{method:'DELETE'});toast('Đã xóa giọng');await loadVoices()}catch(er){toast(er.message,1)}}
+};
+
+/* ---------- subscription ---------- */
+async function loadSub(){
+ try{
+  const s=await api('/v1/user/subscription');S.sub=s;
+  const left=Math.max(0,(s.character_limit||0)-(s.character_count||0));
+  $('#quota').innerHTML='<b>'+fmtN(left)+'</b>ký tự còn lại';
+  const pct=s.character_limit?Math.min(100,100*s.character_count/s.character_limit):0;
+  const reset=s.next_character_count_reset_unix?new Date(s.next_character_count_reset_unix*1000).toLocaleDateString('vi-VN'):'—';
+  $('#sub').innerHTML=`<div class="kpi"><div><b>${esc(s.tier||'—')}</b><small>Gói</small></div><div><b>${fmtN(left)}</b><small>Ký tự còn</small></div><div><b>${esc(reset)}</b><small>Ngày làm mới</small></div></div>
+   <div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div><p class="hint">Đã dùng ${fmtN(s.character_count)} / ${fmtN(s.character_limit)} ký tự.${s.voice_limit?' Giọng: '+fmtN(s.voice_slots_used??'')+' / '+fmtN(s.voice_limit)+'.':''}${s.can_use_instant_voice_cloning===false?' Gói này chưa nhân bản giọng được.':''}</p>`;
+ }catch(e){$('#quota').innerHTML='<b>—</b>ký tự còn lại';$('#sub').innerHTML='<div class="note bad">'+e.message+'</div>'}
+}
+
+/* ---------- IndexedDB history ---------- */
+let dbp=null;
+function db(){if(dbp)return dbp;dbp=new Promise((res,rej)=>{let r;try{r=indexedDB.open('dv-voice',1)}catch(e){return rej(e)}
+ r.onupgradeneeded=()=>{const s=r.result.createObjectStore('h',{keyPath:'id',autoIncrement:true});s.createIndex('t','t')};
+ r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return dbp}
+async function hAdd(o){try{const d=await db();return await new Promise((res,rej)=>{const tx=d.transaction('h','readwrite');const q=tx.objectStore('h').add(o);q.onsuccess=()=>res(q.result);tx.onerror=()=>rej(tx.error)})}catch(e){return null}}
+async function hAll(){try{const d=await db();return await new Promise((res,rej)=>{const q=d.transaction('h').objectStore('h').getAll();q.onsuccess=()=>res(q.result.sort((a,b)=>b.t-a.t));q.onerror=()=>rej(q.error)})}catch(e){return []}}
+async function hDel(id){const d=await db();return new Promise(res=>{const tx=d.transaction('h','readwrite');id==null?tx.objectStore('h').clear():tx.objectStore('h').delete(id);tx.oncomplete=()=>res()})}
+let H=[];const hURL=new Map();
+async function renderHist(){
+ H=await hAll();const q=$('#hSearch').value.trim().toLowerCase();
+ const list=H.filter(h=>!q||(h.text+' '+h.voiceName).toLowerCase().includes(q));
+ const tot=H.reduce((a,h)=>a+(h.blob?h.blob.size:0),0);
+ $('#hInfo').textContent=H.length?H.length+' file · '+(tot/1048576).toFixed(1)+' MB':'';
+ $('#hList').innerHTML=list.length?list.map(h=>`<div class="it"><button class="ic s" data-hp="${h.id}" aria-label="Nghe">${ICON.play}</button>
+  <div class="tx"><b>${esc(h.text)}</b><small>${esc(h.voiceName||'')} · ${esc(new Date(h.t).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'}))}${h.dur?' · '+fmtT(h.dur):''}</small></div>
+  <div class="acts"><button class="ic s" data-hr="${h.id}" aria-label="Đưa lại vào ô nhập">${ICON.re}</button><button class="ic s" data-hd="${h.id}" aria-label="Tải">${ICON.dl}</button><button class="ic s" data-hx="${h.id}" aria-label="Xóa">${ICON.del}</button></div></div>`).join('')
+  :'<div class="empty">Chưa có gì. Các giọng bạn tạo sẽ hiện ở đây.</div>';
+}
+const blobUrl=(id,b)=>{if(!hURL.has(id))hURL.set(id,URL.createObjectURL(b));return hURL.get(id)};
+$('#hSearch').oninput=renderHist;
+$('#hClear').onclick=async()=>{if(!H.length)return;if(!(await ask('Xóa toàn bộ '+H.length+' file trong lịch sử của máy này?')))return;await hDel(null);renderHist();toast('Đã xóa lịch sử')};
+$('#hList').onclick=async e=>{
+ const b=e.target.closest('button');if(!b)return;const id=+(b.dataset.hp||b.dataset.hd||b.dataset.hx||b.dataset.hr);const h=H.find(x=>x.id===id);if(!h)return;
+ if(b.dataset.hp)playUrl(blobUrl(id,h.blob),b);
+ if(b.dataset.hd)save(h.blob,h.file||('giong-'+id+'.mp3'));
+ if(b.dataset.hr){$('#text').value=h.text;updCnt();if(h.voiceId&&[...$('#voice').options].some(o=>o.value===h.voiceId))$('#voice').value=h.voiceId;go('tts');toast('Đã đưa câu vào ô nhập')}
+ if(b.dataset.hx){await hDel(id);renderHist()}
+};
+
+/* ---------- file helpers ---------- */
+function save(blob,name){
+ const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+}
+async function shareFile(blob,name){
+ const f=new File([blob],name,{type:blob.type||'audio/mpeg'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:name})}catch(e){if(e.name!=='AbortError')save(blob,name)}}
+ else save(blob,name);
+}
+const slug=t=>(t||'').replace(/\[[^\]]*\]/g,'').replace(/[\\/:*?"<>|\n\r\t]+/g,' ').trim().slice(0,28).trim()||'giong';
+function durOf(blob){return new Promise(r=>{const a=new Audio();const u=URL.createObjectURL(blob);a.preload='metadata';a.onloadedmetadata=()=>{const d=a.duration;URL.revokeObjectURL(u);r(isFinite(d)?d:0)};a.onerror=()=>{URL.revokeObjectURL(u);r(0)};a.src=u;setTimeout(()=>r(0),4000)})}
+
+/* ---------- TTS ---------- */
+async function tts(text,extra={},signal){
+ const vid=$('#voice').value;if(!vid)throw new ApiErr('Chưa có giọng. Nhập khóa API rồi chọn giọng.');
+ const m=curModel();const body={text,model_id:$('#model').value,voice_settings:voiceSettings()};
+ const l=$('#lang').value;if(l&&m&&Array.isArray(m.languages)&&supportsLang(m,l)&&!/multilingual_v2/.test(m.model_id))body.language_code=l;
+ if(extra.previous_text)body.previous_text=extra.previous_text;
+ if(extra.next_text)body.next_text=extra.next_text;
+ const r=await api('/v1/text-to-speech/'+encodeURIComponent(vid)+'?output_format='+encodeURIComponent($('#fmt').value),{method:'POST',json:body,raw:true,signal,headers:{Accept:'audio/mpeg'}});
+ const blob=await r.blob();
+ if(!blob.size)throw new ApiErr('ElevenLabs trả về file rỗng. Thử lại.');
+ return new Blob([blob],{type:'audio/mpeg'});
+}
+function updCnt(){const n=$('#text').value.length;const max=maxChars(curModel());$('#cnt').textContent=fmtN(n)+' / '+fmtN(max)+' ký tự'+(n>max?' · quá dài, hãy chia nhỏ':'');$('#cnt').style.color=n>max?'var(--bad)':''}
+$('#text').oninput=()=>{updCnt();LS.set('draft',$('#text').value)};
+$('#text').value=LS.get('draft','');
+$('#tags').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=$('#text'),s=t.selectionStart??t.value.length,v=t.value,ins=b.dataset.t+(b.dataset.t==='…'?'':' ');
+ t.value=v.slice(0,s)+ins+v.slice(t.selectionEnd??s);t.focus();t.selectionStart=t.selectionEnd=s+ins.length;updCnt();LS.set('draft',t.value)};
+let busy=false;
+$('#go').onclick=async()=>{
+ const text=$('#text').value.trim();if(!text)return toast('Nhập nội dung trước đã');
+ if(text.length>maxChars(curModel()))return toast('Nội dung dài quá giới hạn của mô hình. Dùng mục Kịch bản để chia nhỏ.',1);
+ if(busy)return;busy=true;const b=$('#go');b.disabled=true;b.textContent='Đang tạo giọng…';msg('#ttsMsg','');
+ try{
+  const blob=await tts(text);
+  const vname=$('#voice').selectedOptions[0]?.text||'';
+  S.blob=blob;S.blobName=slug(text)+'_'+today()+'.mp3';
+  const a=$('#aud');if(a._u)URL.revokeObjectURL(a._u);a._u=URL.createObjectURL(blob);a.src=a._u;$('#player').classList.add('on');
+  a.play().catch(()=>{});
+  const dur=await durOf(blob);
+  await hAdd({t:Date.now(),text,voiceId:$('#voice').value,voiceName:vname,model:$('#model').value,blob,dur,file:S.blobName});
+  loadSub();
+ }catch(e){msg('#ttsMsg',esc(e.message),1)}
+ finally{busy=false;b.disabled=false;b.textContent='Tạo giọng'}
+};
+$('#dl').onclick=()=>S.blob&&save(S.blob,S.blobName);
+$('#share').onclick=()=>S.blob&&shareFile(S.blob,S.blobName);
+
+/* ---------- script mode ---------- */
+let LINES=[],stopFlag=false,ctrl=null;
+const strip=t=>t.replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim();
+function splitScript(){
+ const raw=$('#scText').value.replace(/\r/g,'');
+ const parts=$('#scSplit').value==='blank'?raw.split(/\n\s*\n/):raw.split('\n');
+ return parts.map(s=>s.trim()).filter(Boolean);
+}
+function prep(){
+ const ps=splitScript();
+ LINES.forEach(l=>l.url&&URL.revokeObjectURL(l.url));
+ LINES=ps.map(t=>({t,st:'',blob:null,url:'',dur:0,err:''}));
+ renderLines();
+ const max=maxChars(curModel());const long=ps.filter(p=>p.length>max).length;
+ $('#scInfo').textContent=ps.length?ps.length+' câu · '+fmtN(ps.reduce((a,p)=>a+p.length,0))+' ký tự'+(long?' · '+long+' câu quá dài':''):'';
+ $('#scOut').hidden=!ps.length;$('#mPlayer').classList.remove('on');
+}
+function renderLines(){
+ $('#scList').innerHTML=LINES.map((l,i)=>`<div class="ln ${l.st}" data-i="${i}"><div class="n">${pad(i+1)}</div><div class="tx">${esc(l.t)}</div>
+  <div class="ft"><small>${l.st==='ok'?fmtT(l.dur):l.st==='busy'?'Đang tạo…':l.st==='err'?'<span class="e">'+esc(l.err)+'</span>':'Chưa tạo'}</small>
+  ${l.blob?`<button class="ic s" data-p="${i}" aria-label="Nghe câu ${i+1}">${ICON.play}</button><button class="ic s" data-d="${i}" aria-label="Tải câu ${i+1}">${ICON.dl}</button>`:''}
+  <button class="ic s" data-r="${i}" aria-label="Tạo lại câu ${i+1}">${ICON.re}</button></div></div>`).join('');
+ const done=LINES.filter(l=>l.st==='ok').length;
+ $('#scBar').style.width=(LINES.length?100*done/LINES.length:0)+'%';
+ $('#scZip').disabled=$('#scMerge').disabled=!done;
+}
+async function genLine(i){
+ const l=LINES[i];l.st='busy';l.err='';renderLines();
+ const cont=$('#scCont').checked;
+ try{
+  ctrl=new AbortController();
+  const blob=await tts(l.t,cont?{previous_text:LINES[i-1]?.t,next_text:LINES[i+1]?.t}:{},ctrl.signal);
+  if(l.url)URL.revokeObjectURL(l.url);
+  l.blob=blob;l.url=URL.createObjectURL(blob);l.dur=await durOf(blob);l.st='ok';
+  await hAdd({t:Date.now(),text:l.t,voiceId:$('#voice').value,voiceName:($('#voice').selectedOptions[0]?.text||'')+' · câu '+pad(i+1),model:$('#model').value,blob,dur:l.dur,file:pad(i+1)+'_'+slug(l.t)+'.mp3'});
+ }catch(e){l.st=e.name==='AbortError'?'':'err';l.err=e.name==='AbortError'?'':e.message;if(/khóa API|hết ký tự|Không kết nối/.test(e.message))stopFlag=true}
+ renderLines();
+}
+$('#scPrep').onclick=prep;
+$('#scRun').onclick=async()=>{
+ if(busy)return;
+ if(!LINES.length||LINES.map(l=>l.t).join('\n')!==splitScript().join('\n'))prep();
+ if(!LINES.length)return toast('Dán kịch bản trước đã');
+ const todo=LINES.map((l,i)=>i).filter(i=>LINES[i].st!=='ok');
+ if(!todo.length)return toast('Đã tạo xong hết. Bấm nút tạo lại ở từng câu nếu muốn đổi.');
+ const chars=todo.reduce((a,i)=>a+LINES[i].t.length,0);
+ if(S.sub&&S.sub.character_limit&&chars>S.sub.character_limit-S.sub.character_count)
+  if(!(await ask('Kịch bản cần khoảng '+fmtN(chars)+' ký tự, nhiều hơn số còn lại. Vẫn tạo đến khi hết?')))return;
+ busy=true;stopFlag=false;$('#scRun').disabled=true;$('#scStop').hidden=false;
+ for(const i of todo){if(stopFlag)break;await genLine(i)}
+ busy=false;$('#scRun').disabled=false;$('#scStop').hidden=true;loadSub();
+ const bad=LINES.filter(l=>l.st==='err').length;
+ toast(bad?bad+' câu bị lỗi, xem dòng màu đỏ':'Xong '+LINES.length+' câu',!!bad);
+};
+$('#scStop').onclick=()=>{stopFlag=true;ctrl&&ctrl.abort()};
+$('#scList').onclick=async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.p!=null)playUrl(LINES[+b.dataset.p].url,b);
+ if(b.dataset.d!=null){const i=+b.dataset.d;save(LINES[i].blob,pad(i+1)+'_'+slug(LINES[i].t)+'.mp3')}
+ if(b.dataset.r!=null){if(busy)return toast('Đang tạo, chờ xong đã');busy=true;await genLine(+b.dataset.r);busy=false;loadSub()}
+};
+
+/* zip (store) */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+async function makeZip(files){
+ const enc=new TextEncoder();const parts=[],cent=[];let off=0;
+ const d=new Date(),dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1))&0xffff,dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate())&0xffff;
+ for(const f of files){
+  const data=new Uint8Array(await f.blob.arrayBuffer()),name=enc.encode(f.name),crc=crc32(data);
+  const h=new DataView(new ArrayBuffer(30));
+  [[0,0x04034b50,4],[4,20,2],[6,0x0800,2],[8,0,2],[10,dt,2],[12,dd,2],[14,crc,4],[18,data.length,4],[22,data.length,4],[26,name.length,2],[28,0,2]].forEach(([o,v,s])=>s===4?h.setUint32(o,v,true):h.setUint16(o,v,true));
+  const c=new DataView(new ArrayBuffer(46));
+  [[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x0800,2],[10,0,2],[12,dt,2],[14,dd,2],[16,crc,4],[20,data.length,4],[24,data.length,4],[28,name.length,2],[30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,0,4],[42,off,4]].forEach(([o,v,s])=>s===4?c.setUint32(o,v,true):c.setUint16(o,v,true));
+  parts.push(h,name,data);cent.push(c,name);off+=30+name.length+data.length;
+ }
+ const csize=cent.reduce((a,x)=>a+x.byteLength,0);
+ const e=new DataView(new ArrayBuffer(22));
+ [[0,0x06054b50,4],[4,0,2],[6,0,2],[8,files.length,2],[10,files.length,2],[12,csize,4],[16,off,4],[20,0,2]].forEach(([o,v,s])=>s===4?e.setUint32(o,v,true):e.setUint16(o,v,true));
+ return new Blob([...parts,...cent,e],{type:'application/zip'});
+}
+$('#scZip').onclick=async()=>{
+ const fs=LINES.map((l,i)=>l.blob?{name:pad(i+1)+'.mp3',blob:l.blob}:null).filter(Boolean);
+ fs.push({name:'phu-de.srt',blob:new Blob(['\ufeff'+buildSrt(Math.max(0,+$('#scGap').value||0))])});fs.push({name:'kich-ban.txt',blob:new Blob([LINES.map((l,i)=>pad(i+1)+'. '+l.t).join('\n')],{type:'text/plain'})});
+ const z=await makeZip(fs);shareOrSave(z,'giong-doc_'+today()+'.zip');
+};
+function shareOrSave(b,n){/iPhone|iPad|iPod/.test(navigator.userAgent)?shareFile(b,n):save(b,n)}
+
+/* merge to WAV + SRT */
+let MERGED=null;
+function buildSrt(gap){
+ let t=0,out=[],k=1;const ts=s=>{const ms=Math.round(s*1000);return pad(Math.floor(ms/3600000))+':'+pad(Math.floor(ms/60000)%60)+':'+pad(Math.floor(ms/1000)%60)+','+pad(ms%1000,3)};
+ LINES.forEach(l=>{if(!l.blob)return;out.push(k++ +'\n'+ts(t)+' --> '+ts(t+l.dur)+'\n'+strip(l.t)+'\n');t+=l.dur+gap});
+ return out.join('\n');
+}
+function wav(buf){
+ const ch=buf.numberOfChannels,sr=buf.sampleRate,len=buf.length,dv=new DataView(new ArrayBuffer(44+len*ch*2));
+ const w=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i))};
+ w(0,'RIFF');dv.setUint32(4,36+len*ch*2,true);w(8,'WAVE');w(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,ch,true);
+ dv.setUint32(24,sr,true);dv.setUint32(28,sr*ch*2,true);dv.setUint16(32,ch*2,true);dv.setUint16(34,16,true);w(36,'data');dv.setUint32(40,len*ch*2,true);
+ const cs=[...Array(ch)].map((_,c)=>buf.getChannelData(c));let o=44;
+ for(let i=0;i<len;i++)for(let c=0;c<ch;c++){const v=Math.max(-1,Math.min(1,cs[c][i]));dv.setInt16(o,v<0?v*0x8000:v*0x7fff,true);o+=2}
+ return new Blob([dv],{type:'audio/wav'});
+}
+$('#scMerge').onclick=async()=>{
+ const ls=LINES.filter(l=>l.blob);if(!ls.length)return;
+ const gap=Math.max(0,Math.min(5,+$('#scGap').value||0));const b=$('#scMerge');b.disabled=true;b.textContent='Đang ghép…';
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;const ac=new AC();
+  const bufs=[];for(const l of ls)bufs.push(await ac.decodeAudioData(await l.blob.arrayBuffer()));
+  ac.close&&ac.close();
+  ls.forEach((l,i)=>l.dur=bufs[i].duration);
+  const sr=44100,total=bufs.reduce((a,x)=>a+x.duration,0)+gap*(bufs.length-1);
+  const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;const off=new OAC(1,Math.ceil(total*sr)+1,sr);let t=0;
+  bufs.forEach(x=>{const s=off.createBufferSource();s.buffer=x;s.connect(off.destination);s.start(t);t+=x.duration+gap});
+  const out=await off.startRendering();
+  MERGED={wav:wav(out),srt:new Blob(['﻿'+buildSrt(gap)],{type:'application/x-subrip'})};
+  const a=$('#mAud');if(a._u)URL.revokeObjectURL(a._u);a._u=URL.createObjectURL(MERGED.wav);a.src=a._u;$('#mPlayer').classList.add('on');
+  toast('Đã ghép '+ls.length+' câu, dài '+fmtT(total));
+ }catch(e){toast('Không ghép được: '+e.message,1)}
+ finally{b.disabled=false;b.textContent='Ghép 1 file + phụ đề SRT'}
+};
+$('#mDl').onclick=()=>MERGED&&shareOrSave(MERGED.wav,'giong-ghep_'+today()+'.wav');
+$('#mSrt').onclick=()=>MERGED&&shareOrSave(MERGED.srt,'phu-de_'+today()+'.srt');
+
+/* ---------- cloning ---------- */
+let SAMPLES=[],rec=null,recStream=null,recChunks=[],recStart=0,recTimer=null;
+async function toWav(blob){
+ try{const AC=window.AudioContext||window.webkitAudioContext;const ac=new AC();const b=await ac.decodeAudioData(await blob.arrayBuffer());ac.close&&ac.close();return {blob:wav(b),dur:b.duration}}
+ catch(e){return {blob,dur:await durOf(blob)}}
+}
+function renderSamples(){
+ $('#cList').innerHTML=SAMPLES.map((s,i)=>`<div class="it"><button class="ic s" data-sp="${i}" aria-label="Nghe mẫu">${ICON.play}</button><div class="tx"><b>${esc(s.name)}</b><small>${fmtT(s.dur)} · ${(s.blob.size/1048576).toFixed(1)} MB</small></div><div class="acts"><button class="ic s" data-sx="${i}" aria-label="Bỏ mẫu">${ICON.del}</button></div></div>`).join('');
+ const t=SAMPLES.reduce((a,s)=>a+s.dur,0);
+ $('#cDur').textContent=SAMPLES.length?'Tổng '+fmtT(t)+(t<30?' · nên thêm cho đủ khoảng 1 phút':t>300?' · dài quá, 1–2 phút là đủ':' · tốt'):'';
+}
+$('#cList').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.sp!=null){const s=SAMPLES[+b.dataset.sp];s.url=s.url||URL.createObjectURL(s.blob);playUrl(s.url,b)}
+ if(b.dataset.sx!=null){SAMPLES.splice(+b.dataset.sx,1);renderSamples()}};
+$('#cFiles').onchange=async e=>{
+ for(const f of e.target.files){if(f.size>10*1048576){toast(f.name+' lớn hơn 10 MB, cắt ngắn rồi thử lại',1);continue}
+  SAMPLES.push({name:f.name,blob:f,dur:await durOf(f)})}
+ e.target.value='';renderSamples();
+};
+$('#recBtn').onclick=async()=>{
+ if(rec&&rec.state==='recording'){rec.stop();return}
+ if(!navigator.mediaDevices||!window.MediaRecorder)return toast('Trình duyệt này không ghi âm được. Hãy chọn file âm thanh.',1);
+ try{recStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}})}
+ catch(e){return toast('Chưa được phép dùng micro. Cho phép micro trong cài đặt trình duyệt rồi thử lại.',1)}
+ recChunks=[];rec=new MediaRecorder(recStream);
+ rec.ondataavailable=e=>e.data.size&&recChunks.push(e.data);
+ rec.onstop=async()=>{
+  clearInterval(recTimer);recStream.getTracks().forEach(t=>t.stop());$('#recBtn').classList.remove('recording');$('#recTx').textContent='Ghi âm';
+  const raw=new Blob(recChunks,{type:rec.mimeType||'audio/mp4'});const w=await toWav(raw);
+  SAMPLES.push({name:'Ghi âm '+(SAMPLES.length+1)+'.wav',blob:w.blob,dur:w.dur});renderSamples();
+ };
+ rec.start(1000);recStart=Date.now();$('#recBtn').classList.add('recording');
+ recTimer=setInterval(()=>{const s=(Date.now()-recStart)/1000;$('#recTx').textContent='Dừng · '+fmtT(s);if(s>180)rec.stop()},250);$('#recTx').textContent='Dừng · 0:00';
+};
+$('#cGo').onclick=async()=>{
+ const name=$('#cName').value.trim();
+ if(!name)return msg('#cMsg','Đặt tên cho giọng trước đã.',1);
+ if(!SAMPLES.length)return msg('#cMsg','Thêm ít nhất một mẫu giọng (ghi âm hoặc chọn file).',1);
+ if(!$('#cOk').checked)return msg('#cMsg','Chỉ nhân bản giọng của bạn, hoặc giọng mà chủ giọng đã đồng ý. Đánh dấu ô xác nhận để tiếp tục.',1);
+ const b=$('#cGo');b.disabled=true;b.textContent='Đang tạo giọng nhân bản…';msg('#cMsg','');
+ try{
+  const fd=new FormData();fd.append('name',name);
+  if($('#cDesc').value.trim())fd.append('description',$('#cDesc').value.trim());
+  fd.append('remove_background_noise',$('#cNoise').checked?'true':'false');
+  SAMPLES.forEach((s,i)=>fd.append('files',s.blob,s.name.includes('.')?s.name:('mau'+(i+1)+'.wav')));
+  const r=await api('/v1/voices/add',{method:'POST',body:fd});
+  msg('#cMsg','Đã tạo giọng "'+esc(name)+'". Giọng đã được chọn ở mục Đọc, chọn mô hình Eleven v4 để đọc tiếng Lào.');
+  SAMPLES=[];renderSamples();$('#cName').value='';$('#cDesc').value='';$('#cOk').checked=false;
+  await loadVoices();if(r&&r.voice_id){$('#voice').value=r.voice_id;saveSel()}loadSub();
+ }catch(e){msg('#cMsg',esc(e.message),1)}
+ finally{b.disabled=false;b.textContent='Tạo giọng nhân bản'}
+};
+
+/* ---------- voice library ---------- */
+let LIB=[],libPage=0;
+async function libLoad(more){
+ if(!more){libPage=0;LIB=[]}
+ const p=new URLSearchParams({page_size:'30',page:String(libPage),sort:'usage_character_count_1y'});
+ if($('#lLang').value)p.set('language',$('#lLang').value);if($('#lGen').value)p.set('gender',$('#lGen').value);if($('#lQ').value.trim())p.set('search',$('#lQ').value.trim());
+ const b=$('#lGo');b.disabled=true;
+ try{const r=await api('/v1/shared-voices?'+p);LIB=LIB.concat(r.voices||[]);libPage++;$('#lMore').hidden=!r.has_more;renderLib()}
+ catch(e){$('#lList').innerHTML='<div class="note bad">'+esc(e.message)+'</div>'}
+ finally{b.disabled=false}
+}
+function renderLib(){
+ const lg=$('#lLang').value;
+ $('#lList').innerHTML=LIB.length?LIB.map((v,i)=>{
+  const vl=(v.verified_languages||[]).find(x=>x.language===lg);const info=[v.gender,v.age,v.accent,v.use_case].filter(Boolean).join(' · ');
+  return `<div class="it"><button class="ic s" data-lp="${i}" aria-label="Nghe thử">${ICON.play}</button><div class="tx"><b>${esc(v.name)}${vl?'<span class="bd lo">'+esc(lg.toUpperCase())+' đã kiểm</span>':''}</b><small>${esc(info||v.description||'')}</small></div>
+  <div class="acts"><button class="s" data-la="${i}">Thêm</button></div></div>`}).join(''):'<div class="empty">Không tìm thấy giọng nào. Thử bỏ bớt bộ lọc.</div>';
+}
+$('#lGo').onclick=()=>libLoad(false);$('#lMore').onclick=()=>libLoad(true);
+$('#lQ').onkeydown=e=>{if(e.key==='Enter')libLoad(false)};
+$('#lList').onclick=async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.lp!=null){const v=LIB[+b.dataset.lp];const vl=(v.verified_languages||[]).find(x=>x.language===$('#lLang').value&&x.preview_url);playUrl((vl&&vl.preview_url)||v.preview_url,b)}
+ if(b.dataset.la!=null){const v=LIB[+b.dataset.la];b.disabled=true;
+  try{const r=await api('/v1/voices/add/'+encodeURIComponent(v.public_owner_id)+'/'+encodeURIComponent(v.voice_id),{method:'POST',json:{new_name:v.name}});
+   b.textContent='Đã thêm';await loadVoices();if(r&&r.voice_id){$('#voice').value=r.voice_id;saveSel()}toast('Đã thêm "'+v.name+'" vào giọng của bạn')}
+  catch(er){b.disabled=false;toast(er.message,1)}}
+};
+
+/* ---------- key ---------- */
+$('#key').value=getKey();
+$('#keyShow').onclick=()=>{const k=$('#key');k.type=k.type==='password'?'text':'password';$('#keyShow').textContent=k.type==='password'?'Hiện':'Ẩn'};
+$('#keySave').onclick=async()=>{
+ const k=$('#key').value.trim();if(!k)return msg('#keyMsg','Dán khóa API vào ô trên.',1);
+ LS.set('key',k);msg('#keyMsg','Đang kiểm tra…');
+ try{await boot(true);msg('#keyMsg','Khóa dùng được. Đã tải '+S.voices.length+' giọng.')}catch(e){msg('#keyMsg',esc(e.message),1)}
+};
+$('#keyDel').onclick=async()=>{if(!(await ask('Xóa khóa API khỏi máy này?')))return;LS.set('key','');$('#key').value='';S.voices=[];$('#voice').innerHTML='';renderVoiceList();$('#quota').innerHTML='<b>—</b>ký tự còn lại';$('#sub').innerHTML='<p class="hint">Nhập khóa để xem.</p>';msg('#keyMsg','Đã xóa khóa.')};
+$('#fmt').onchange=()=>LS.set('fmt',$('#fmt').value);
+$('#theme').onchange=()=>{LS.set('theme',$('#theme').value);applyTheme()};
+
+/* ---------- nav ---------- */
+function go(v){document.querySelectorAll('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ if(v==='hist')renderHist();if(v==='voices'&&!LIB.length&&getKey())libLoad(false);window.scrollTo(0,0);LS.set('tab',v)}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
+
+/* ---------- boot ---------- */
+async function boot(strict){
+ const r=await Promise.allSettled([loadModels(),loadVoices(),loadSub()]);
+ const bad=r.find(x=>x.status==='rejected');if(bad&&strict)throw bad.reason;
+ if(bad)toast(bad.reason.message,1);
+}
+renderPresets();renderSliders();updHint();renderVoiceList();
+if(getKey())boot(false);else{loadModels().catch(()=>{});go('set');msg('#keyMsg','Chào bạn. Dán khóa API ElevenLabs vào đây để bắt đầu.')}
+const tab=LS.get('tab','tts');if(getKey()&&tab)go(tab);
+}
+</script>
+</body>
+</html>
