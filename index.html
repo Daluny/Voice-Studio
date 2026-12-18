@@ -72,6 +72,8 @@ summary::after{content:"＋";color:var(--mut)}details[open] summary::after{conte
 .sl .t span{color:var(--mut);font-weight:500;font-variant-numeric:tabular-nums}
 .sl small{display:flex;justify-content:space-between;color:var(--mut);font-size:12px}
 input[type=range]{width:100%;accent-color:var(--brz);height:30px}
+.rd{font-size:19px;line-height:2;background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0 0}.rd p{margin:0 0 6px}.rd p:last-child{margin:0}
+.tip{margin:8px 0 0;padding-left:20px;font-size:14.5px;color:var(--ink2)}.tip li{margin:0 0 4px}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px;margin:10px 0}
 .chk input{width:22px;height:22px;accent-color:var(--brz);flex:none;margin-top:1px}
 .player{margin-top:14px;display:none}.player.on{display:block}
@@ -205,6 +207,26 @@ nav button.on::before{content:"";position:absolute;top:0;left:28%;right:28%;heig
  <div class="card">
   <h3>Nhân bản giọng (Instant Voice Clone)</h3>
   <p class="hint" style="margin-top:0">Ghi âm hoặc chọn 1 đến vài file, tổng khoảng 1–2 phút, nói rõ ràng, phòng yên tĩnh, không nhạc nền. Gói Starter trở lên mới dùng được.</p>
+  <details id="cScript">
+   <summary>Kịch bản đọc để ghi âm (tiếng Lào)</summary>
+   <p class="hint" style="margin-top:0">Giọng kể chuyện cho trẻ em, có vui, ngạc nhiên và nhẹ nhàng để bản nhân bản bắt được nhiều sắc thái. Mở đoạn này ra rồi bấm Ghi âm bên dưới và đọc theo.</p>
+   <div class="rd" lang="lo">
+    <p>ສະບາຍດີເດັກນ້ອຍທຸກຄົນ! ມື້ນີ້ພວກເຮົາມາຮຽນນຳກັນເດີ.</p>
+    <p>ເຈົ້າເຫັນແມວໂຕນີ້ບໍ່? ມັນມີສີສົ້ມ ແລະ ມັກນອນຢູ່ໃຕ້ຕົ້ນໝາກມ່ວງ.</p>
+    <p>ໜຶ່ງ, ສອງ, ສາມ, ສີ່, ຫ້າ... ນັບນຳກັນແນ່!</p>
+    <p>ສີແດງ, ສີເຫຼືອງ, ສີຂຽວ, ສີຟ້າ. ເຈົ້າມັກສີຫຍັງທີ່ສຸດ?</p>
+    <p>ວ້າວ! ເກັ່ງຫຼາຍ! ປົບມືໃຫ້ຕົວເອງແນ່.</p>
+    <p>ແມ່ເອີ້ນກິນເຂົ້າແລ້ວ. ມື້ນີ້ມີເຂົ້າໜຽວກັບໄກ່ປີ້ງ, ແຊບຫຼາຍ!</p>
+    <p>ໂອ້ຍ! ແມ່ນໃຜມາເຄາະປະຕູ? ລອງທາຍເບິ່ງແມ!</p>
+    <p>ຖ້າເມື່ອຍແລ້ວ ກໍພັກຜ່ອນກ່ອນເດີ, ບໍ່ຕ້ອງຟ້າວ.</p>
+    <p>ຂອບໃຈທີ່ເບິ່ງນຳກັນ. ພໍ້ກັນໃໝ່ມື້ອື່ນ, ລາກ່ອນ!</p>
+   </div>
+   <ul class="tip">
+    <li><b>Độ dài:</b> đọc 2 đến 3 lượt cho đủ khoảng 1 đến 2 phút, mỗi lượt cảm xúc hơi khác nhau.</li>
+    <li><b>Chỗ ghi:</b> phòng yên tĩnh, điện thoại cách miệng khoảng một gang tay, giữ nguyên khoảng cách suốt bài.</li>
+    <li><b>Giọng:</b> đọc như đang kể cho bé nghe, đúng kiểu giọng bạn muốn dùng trong video, không cần quá hoàn hảo.</li>
+   </ul>
+  </details>
   <label for="cName">Tên giọng</label><input type="text" id="cName" placeholder="Ví dụ: Giọng Vanbux">
   <label for="cDesc">Mô tả (không bắt buộc)</label><input type="text" id="cDesc" placeholder="Giọng nam, tiếng Lào, ấm">
   <label>Mẫu giọng</label>
