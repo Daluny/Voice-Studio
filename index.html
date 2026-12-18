@@ -129,6 +129,13 @@ nav button.on::before{content:"";position:absolute;top:0;left:28%;right:28%;heig
 .phone canvas{display:block;width:100%;height:100%}
 .safe{position:absolute;inset:0;pointer-events:none}
 .safe i{position:absolute;background:rgba(255,255,255,.13);border:1px dashed rgba(255,255,255,.55)}
+.tpls{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:4px}
+@media(min-width:640px){.tpls{grid-template-columns:repeat(4,1fr)}}
+.tpl{display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:6px 6px 8px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-align:left;cursor:pointer;min-height:0;font:inherit}
+.tpl.on{border-color:var(--wine);box-shadow:0 0 0 2px color-mix(in srgb,var(--wine) 25%,transparent)}
+.tpl .sw{position:relative;display:grid;place-items:center;height:78px;border-radius:10px;overflow:hidden;margin-bottom:4px}
+.tpl .sw b{font:800 26px/1 var(--sans)}.tpl .sw i{position:absolute;right:6px;bottom:4px;font-style:normal;font-size:16px}
+.tpl .nm{font-weight:700;font-size:14.5px;padding:0 4px}.tpl small{color:var(--mut);font-size:12px;line-height:1.3;padding:0 4px}
 .fmt{font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);border-radius:12px;padding:10px 12px;white-space:pre-wrap;margin:8px 0 0;overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -268,21 +275,24 @@ nav button.on::before{content:"";position:absolute;top:0;left:28%;right:28%;heig
 <section class="v" id="v-video">
  <h2>Video TikTok</h2>
  <div class="card">
-  <p class="hint" style="margin-top:0">Dán kịch bản rồi bấm Tạo video. Web tự đọc giọng, ghép phụ đề, chữ khóa vàng, emoji và nền tím lấp lánh, rồi xuất video dọc 9:16 để đăng TikTok. Ảnh hoặc clip cho từng bước là tùy chọn.</p>
+  <p class="hint" style="margin-top:0">Dán kịch bản rồi bấm Tạo video. Web tự đọc giọng, ghép phụ đề, chữ khóa vàng, emoji và nền theo mẫu bạn chọn, rồi xuất video dọc 9:16 để đăng TikTok. Ảnh hoặc clip cho từng bước là tùy chọn.</p>
   <label for="vdVoice">Giọng đọc</label><select id="vdVoice"></select>
   <p class="hint" id="vdModel"></p>
+  <label>Mẫu video</label>
+  <div class="tpls" id="vdTpls"></div>
   <label for="vdText">Kịch bản</label>
-  <textarea id="vdText" style="min-height:240px" spellcheck="false" placeholder="TIÊU ĐỀ: ...&#10;MỞ ĐẦU: ...&#10;BƯỚC: chữ khóa&#10;ĐỌC: lời đọc, *từ tô vàng*&#10;EMOJI: 👗✨&#10;KẾT: ..."></textarea>
+  <textarea id="vdText" style="min-height:240px" spellcheck="false" placeholder="MẪU: tím (không bắt buộc)&#10;TIÊU ĐỀ: ...&#10;MỞ ĐẦU: ...&#10;BƯỚC: chữ khóa&#10;ĐỌC: lời đọc, *từ tô vàng*&#10;EMOJI: 👗✨&#10;KẾT: ..."></textarea>
   <div class="row" style="margin-top:8px"><button class="s" id="vdSample">Điền kịch bản mẫu</button></div>
   <details id="vdFmt"><summary>Cách viết kịch bản</summary>
-   <div class="fmt">TIÊU ĐỀ: chữ lớn ở cảnh mở đầu
+   <div class="fmt">MẪU: tím / hồng / đen vàng / xanh mint (không bắt buộc)
+TIÊU ĐỀ: chữ lớn ở cảnh mở đầu
 MỞ ĐẦU: câu đọc ở cảnh mở đầu (cảnh có ô ghi số bước)
 BƯỚC: chữ khóa vàng to của bước
 ĐỌC: lời đọc của bước, *từ trong dấu sao* tô vàng
 EMOJI: 👗✨ (emoji bay quanh, không bắt buộc)
 GIÂY: 3 (chỉ dùng khi bước không có lời đọc)
 KẾT: câu đọc ở cảnh cuối có tên Daluny Clothes</div>
-   <p class="hint">Lặp BƯỚC và ĐỌC cho mỗi bước. Viết có dấu hay không dấu đều được (BUOC, DOC...). Nếu chỉ dán các dòng chữ không có nhãn, mỗi dòng thành một bước. Chữ "Daluny" luôn được sửa thành "Daluny Clothes". Có thể thêm thẻ như [excited] vào lời đọc, phụ đề sẽ tự bỏ thẻ.</p>
+   <p class="hint">Lặp BƯỚC và ĐỌC cho mỗi bước. Dòng MẪU chọn kiểu video; không có dòng này thì dùng mẫu đang chọn ở trên. Viết có dấu hay không dấu đều được (BUOC, DOC...). Nếu chỉ dán các dòng chữ không có nhãn, mỗi dòng thành một bước. Chữ "Daluny" luôn được sửa thành "Daluny Clothes". Có thể thêm thẻ như [excited] vào lời đọc, phụ đề sẽ tự bỏ thẻ.</p>
   </details>
   <div class="cnt" id="vdSum" style="text-align:left;margin-top:12px"></div>
   <div class="list" id="vdSteps" style="margin-top:8px"></div>
@@ -906,6 +916,6 @@ const tab=LS.get('tab','tts');
 window.addEventListener('DOMContentLoaded',()=>{if(getKey()&&tab)go(tab)});
 }
 </script>
-<script src="video.js?v=1"></script>
+<script src="video.js?v=2"></script>
 </body>
 </html>
