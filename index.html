@@ -130,7 +130,7 @@ nav button.on::before{content:"";position:absolute;top:0;left:28%;right:28%;heig
 .safe{position:absolute;inset:0;pointer-events:none}
 .safe i{position:absolute;background:rgba(255,255,255,.13);border:1px dashed rgba(255,255,255,.55)}
 .tpls{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:4px}
-@media(min-width:640px){.tpls{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:640px){.tpls{grid-template-columns:repeat(3,1fr)}}
 .tpl{display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:6px 6px 8px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-align:left;cursor:pointer;min-height:0;font:inherit}
 .tpl.on{border-color:var(--wine);box-shadow:0 0 0 2px color-mix(in srgb,var(--wine) 25%,transparent)}
 .tpl .sw{position:relative;display:grid;place-items:center;height:78px;border-radius:10px;overflow:hidden;margin-bottom:4px}
@@ -281,18 +281,27 @@ nav button.on::before{content:"";position:absolute;top:0;left:28%;right:28%;heig
   <label>Mẫu video</label>
   <div class="tpls" id="vdTpls"></div>
   <label for="vdText">Kịch bản</label>
-  <textarea id="vdText" style="min-height:240px" spellcheck="false" placeholder="MẪU: tím (không bắt buộc)&#10;TIÊU ĐỀ: ...&#10;MỞ ĐẦU: ...&#10;BƯỚC: chữ khóa&#10;ĐỌC: lời đọc, *từ tô vàng*&#10;EMOJI: 👗✨&#10;KẾT: ..."></textarea>
+  <textarea id="vdText" style="min-height:240px" spellcheck="false" placeholder="MẪU: tím / truyện phim / thiếu nhi (không bắt buộc)&#10;TIÊU ĐỀ: ...&#10;MỞ ĐẦU: ...&#10;BƯỚC: chữ khóa&#10;ĐỌC: lời đọc, *từ tô vàng*&#10;EMOJI: 👗✨&#10;KẾT: ..."></textarea>
   <div class="row" style="margin-top:8px"><button class="s" id="vdSample">Điền kịch bản mẫu</button></div>
   <details id="vdFmt"><summary>Cách viết kịch bản</summary>
-   <div class="fmt">MẪU: tím / hồng / đen vàng / xanh mint (không bắt buộc)
+   <div class="fmt">MẪU: tím / truyện phim / thiếu nhi / hồng / đen vàng / xanh mint
+GIỌNG: tên giọng hoặc mã giọng (không bắt buộc)
+NGÔN NGỮ: lào / thái / việt / anh (không bắt buộc)
 TIÊU ĐỀ: chữ lớn ở cảnh mở đầu
 MỞ ĐẦU: câu đọc ở cảnh mở đầu (cảnh có ô ghi số bước)
 BƯỚC: chữ khóa vàng to của bước
 ĐỌC: lời đọc của bước, *từ trong dấu sao* tô vàng
 EMOJI: 👗✨ (emoji bay quanh, không bắt buộc)
 GIÂY: 3 (chỉ dùng khi bước không có lời đọc)
-KẾT: câu đọc ở cảnh cuối có tên Daluny Clothes</div>
-   <p class="hint">Lặp BƯỚC và ĐỌC cho mỗi bước. Dòng MẪU chọn kiểu video; không có dòng này thì dùng mẫu đang chọn ở trên. Viết có dấu hay không dấu đều được (BUOC, DOC...). Nếu chỉ dán các dòng chữ không có nhãn, mỗi dòng thành một bước. Chữ "Daluny" luôn được sửa thành "Daluny Clothes". Có thể thêm thẻ như [excited] vào lời đọc, phụ đề sẽ tự bỏ thẻ.</p>
+KẾT: câu đọc ở cảnh cuối có tên Daluny Clothes
+
+Riêng mẫu Truyện phim (kiểu Joke &amp; Mind):
+CẢNH: ghi chú cảnh, để biết thêm ảnh nào (không hiện trên video)
+GÓC: rộng / cận / đẩy vào / thấp / cao / lia trái / lia phải / đứng yên
+ÁNH SÁNG: ấm / đêm / ngày / hoàng hôn / cũ
+ĐỌC: một câu kể cho mỗi cảnh
+KẾT: câu hỏi cho người xem đoán, *chữ trong dấu sao* tô vàng</div>
+   <p class="hint">Lặp BƯỚC và ĐỌC cho mỗi bước (mẫu Truyện phim thì lặp CẢNH và ĐỌC, GÓC và ÁNH SÁNG không bắt buộc). Dòng GIỌNG và NGÔN NGỮ chỉ đổi giọng cho video này, không đổi giọng ở mục Đọc. Dòng MẪU chọn kiểu video; không có dòng này thì dùng mẫu đang chọn ở trên. Viết có dấu hay không dấu đều được (BUOC, DOC...). Nếu chỉ dán các dòng chữ không có nhãn, mỗi dòng thành một bước. Chữ "Daluny" luôn được sửa thành "Daluny Clothes". Có thể thêm thẻ như [excited] vào lời đọc, phụ đề sẽ tự bỏ thẻ.</p>
   </details>
   <div class="cnt" id="vdSum" style="text-align:left;margin-top:12px"></div>
   <div class="list" id="vdSteps" style="margin-top:8px"></div>
@@ -916,6 +925,6 @@ const tab=LS.get('tab','tts');
 window.addEventListener('DOMContentLoaded',()=>{if(getKey()&&tab)go(tab)});
 }
 </script>
-<script src="video.js?v=2"></script>
+<script src="video.js?v=3"></script>
 </body>
 </html>
