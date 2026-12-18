@@ -11,7 +11,8 @@
 <meta name="application-name" content="Voice Studio">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Lao:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Lao:wght@400;600;700;800&family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"mediabunny":"./lib/mediabunny.min.mjs"}}</script>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#F7F4EF,#1C1916);--card:light-dark(#FFFDF9,#25211E);--soft:light-dark(#EFE9E1,#2C2722);
@@ -122,6 +123,13 @@ nav button.on::before{content:"";position:absolute;top:0;left:28%;right:28%;heig
 .hero{display:flex;gap:14px;align-items:center;margin:4px 2px 14px}
 .hero svg{flex:none;width:86px;height:54px}
 .hero p{margin:0;color:var(--mut);font-size:14.5px}
+.vthumb{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#3f0b6e,#8e2de2);display:grid;place-items:center;font-size:24px;flex:none}
+.vpick{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:6px 12px;font-size:14px;font-weight:600;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;margin:0;color:var(--ink)}
+.phone{position:relative;width:min(100%,330px);margin:0 auto;border-radius:22px;overflow:hidden;background:#1b0536;box-shadow:var(--shd);aspect-ratio:9/16}
+.phone canvas{display:block;width:100%;height:100%}
+.safe{position:absolute;inset:0;pointer-events:none}
+.safe i{position:absolute;background:rgba(255,255,255,.13);border:1px dashed rgba(255,255,255,.55)}
+.fmt{font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);border-radius:12px;padding:10px 12px;white-space:pre-wrap;margin:8px 0 0;overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -256,6 +264,52 @@ nav button.on::before{content:"";position:absolute;top:0;left:28%;right:28%;heig
  </div>
 </section>
 
+<!-- ===== Video ===== -->
+<section class="v" id="v-video">
+ <h2>Video TikTok</h2>
+ <div class="card">
+  <p class="hint" style="margin-top:0">Dán kịch bản rồi bấm Tạo video. Web tự đọc giọng, ghép phụ đề, chữ khóa vàng, emoji và nền tím lấp lánh, rồi xuất video dọc 9:16 để đăng TikTok. Ảnh hoặc clip cho từng bước là tùy chọn.</p>
+  <label for="vdVoice">Giọng đọc</label><select id="vdVoice"></select>
+  <p class="hint" id="vdModel"></p>
+  <label for="vdText">Kịch bản</label>
+  <textarea id="vdText" style="min-height:240px" spellcheck="false" placeholder="TIÊU ĐỀ: ...&#10;MỞ ĐẦU: ...&#10;BƯỚC: chữ khóa&#10;ĐỌC: lời đọc, *từ tô vàng*&#10;EMOJI: 👗✨&#10;KẾT: ..."></textarea>
+  <div class="row" style="margin-top:8px"><button class="s" id="vdSample">Điền kịch bản mẫu</button></div>
+  <details id="vdFmt"><summary>Cách viết kịch bản</summary>
+   <div class="fmt">TIÊU ĐỀ: chữ lớn ở cảnh mở đầu
+MỞ ĐẦU: câu đọc ở cảnh mở đầu (cảnh có ô ghi số bước)
+BƯỚC: chữ khóa vàng to của bước
+ĐỌC: lời đọc của bước, *từ trong dấu sao* tô vàng
+EMOJI: 👗✨ (emoji bay quanh, không bắt buộc)
+GIÂY: 3 (chỉ dùng khi bước không có lời đọc)
+KẾT: câu đọc ở cảnh cuối có tên Daluny Clothes</div>
+   <p class="hint">Lặp BƯỚC và ĐỌC cho mỗi bước. Viết có dấu hay không dấu đều được (BUOC, DOC...). Nếu chỉ dán các dòng chữ không có nhãn, mỗi dòng thành một bước. Chữ "Daluny" luôn được sửa thành "Daluny Clothes". Có thể thêm thẻ như [excited] vào lời đọc, phụ đề sẽ tự bỏ thẻ.</p>
+  </details>
+  <div class="cnt" id="vdSum" style="text-align:left;margin-top:12px"></div>
+  <div class="list" id="vdSteps" style="margin-top:8px"></div>
+  <details>
+   <summary>Tùy chọn</summary>
+   <label for="vdFrame">Ảnh và clip</label>
+   <select id="vdFrame"><option value="card">Nằm trong khung giữa nền tím</option><option value="full">Tràn cả màn hình</option></select>
+   <label>Nhạc nền (không bắt buộc)</label>
+   <div class="row"><label class="vpick" style="flex:0 0 auto"><input type="file" id="vdMusic" accept="audio/*" hidden>Chọn nhạc</label><span id="vdMusicN" class="hint" style="margin:0">Không có</span><button class="s" id="vdMusicX" style="flex:0 0 auto" hidden>Bỏ nhạc</button></div>
+   <div class="sl"><div class="t">Âm lượng nhạc nền<span id="vdVolV"></span></div><input type="range" id="vdVol" min="0" max="0.5" step="0.01" aria-label="Âm lượng nhạc nền"></div>
+   <label class="chk"><input type="checkbox" id="vdPop"> Tiếng "bụp" nhẹ khi chữ khóa hiện ra</label>
+   <label class="chk"><input type="checkbox" id="vdSafe"> Hiện vùng nút TikTok khi xem trước (không có trong video)</label>
+  </details>
+  <div style="margin-top:14px"><button class="w big" id="vdGo">Tạo video</button></div>
+  <div class="prog"><i id="vdBar"></i></div>
+  <div class="cnt" id="vdInfo" style="text-align:left"></div>
+  <div id="vdMsg"></div>
+ </div>
+ <div class="card" id="vdOut" hidden>
+  <div class="phone"><canvas id="vdCv" width="1080" height="1920"></canvas>
+   <div class="safe" id="vdSafeBox"><i style="left:0;right:0;top:0;height:7%"></i><i style="right:0;width:13%;top:44%;height:34%"></i><i style="left:0;right:0;bottom:0;height:19%"></i></div></div>
+  <div class="row" style="margin-top:10px"><button id="vdPlay" style="flex:0 0 auto">▶ Xem trước</button><input type="range" id="vdSeek" min="0" max="1000" value="0" aria-label="Tua video"></div>
+  <div class="cnt" id="vdTime"></div>
+  <div class="row" id="vdDlRow" style="margin-top:8px" hidden><button class="p" id="vdShare">Lưu vào Ảnh / Chia sẻ</button><button id="vdDl">Tải video</button></div>
+ </div>
+</section>
+
 <!-- ===== Lịch sử ===== -->
 <section class="v" id="v-hist">
  <h2>Lịch sử</h2>
@@ -300,6 +354,7 @@ nav button.on::before{content:"";position:absolute;top:0;left:28%;right:28%;heig
  <button data-v="tts" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Đọc</button>
  <button data-v="script"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Kịch bản</button>
  <button data-v="voices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 7c1.5 1.2 1.5 3.8 0 5M20 5c3 2.8 3 7.2 0 10"/></svg>Giọng</button>
+ <button data-v="video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2.5"/><path d="m16 10 5-3v10l-5-3"/></svg>Video</button>
  <button data-v="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Lịch sử</button>
  <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></svg>Khóa API</button>
 </nav>
@@ -835,7 +890,7 @@ $('#theme').onchange=()=>{LS.set('theme',$('#theme').value);applyTheme()};
 
 /* ---------- nav ---------- */
 function go(v){document.querySelectorAll('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
- if(v==='hist')renderHist();if(v==='voices'&&!LIB.length&&getKey())libLoad(false);window.scrollTo(0,0);LS.set('tab',v)}
+ if(v==='hist')renderHist();if(v==='video'&&window.VID)VID.onShow();if(v==='voices'&&!LIB.length&&getKey())libLoad(false);window.scrollTo(0,0);LS.set('tab',v)}
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
 
 /* ---------- boot ---------- */
@@ -846,8 +901,11 @@ async function boot(strict){
 }
 renderPresets();renderSliders();updHint();renderVoiceList();
 if(getKey())boot(false);else{loadModels().catch(()=>{});go('set');msg('#keyMsg','Chào bạn. Dán khóa API ElevenLabs vào đây để bắt đầu.')}
-const tab=LS.get('tab','tts');if(getKey()&&tab)go(tab);
+window.VS={$,esc,LS,api,ApiErr,toast,ask,msg,save,shareFile,hAdd,loadSub,fmtN,fmtT,pad,today,tts,voiceSettings,curModel,supportsLang,saveSel,getKey,ICON,S,go};
+const tab=LS.get('tab','tts');
+window.addEventListener('DOMContentLoaded',()=>{if(getKey()&&tab)go(tab)});
 }
 </script>
+<script src="video.js?v=1"></script>
 </body>
 </html>
